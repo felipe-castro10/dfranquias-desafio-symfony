@@ -1,0 +1,14 @@
+services:
+    database:
+        image: mysql:8.0
+        container_name: dfranquias-mysql
+        restart: always
+        environment:
+            MYSQL_DATABASE: dfranquias_db
+            MYSQL_ROOT_PASSWORD: dfranquias123
+            MYSQL_USER: dfranquias
+            MYSQL_PASSWORD: dfranquias123
+        ports:
+            - "3306:3306"
+        volumes:
+            - ./docker/mysql_data:/var/lib/mysql
