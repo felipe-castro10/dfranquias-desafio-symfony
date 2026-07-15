@@ -1,0 +1,74 @@
+{# templates/veterinarian/create.html.twig #}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastrar Veterinário</title>
+
+    {# 1. Importando o CSS do Toastify #}
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+
+    {# Importando o seu CSS local da pasta public/css/ #}
+   <link rel="stylesheet" href="{{ asset('css/styles.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+<a href="{{ path('app_veterinarian_list') }}" class="btn btn-primary">
+    Voltar
+    </a>
+    <h2>Cadastrar Veterinário</h2>
+
+    {# O action aponta para a mesma rota atual #}
+    <form action="{{ path('app_veterinarian_create') }}" method="POST">
+        <div class="form-group">
+            <label for="name">Nome:</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="crmv">CRMV:</label>
+            <input type="text" id="crmv" name="crmv" required>
+        </div>
+        
+        <button type="submit">Salvar Veterinário</button>
+    </form>
+</div>
+
+{# 2. Importando o JS do Toastify #}
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+{# 3. A Mágica do Twig + JS #}
+<script>
+    // Se o Symfony enviar a variável "error"
+    {% if error %}
+        Toastify({
+            text: "{{ error }}",
+            duration: 4000,
+            close: true,
+            gravity: "top", // top ou bottom
+            position: "right", // left, center ou right
+            style: {
+                background: "#dc3545", // Vermelho padrão de erro
+            }
+        }).showToast();
+    {% endif %}
+
+    // Se o Symfony enviar a variável "success"
+    {% if success %}
+        Toastify({
+            text: "{{ success }}",
+            duration: 4000,
+            close: true,
+            gravity: "top",
+            position: "right",
+            style: {
+                background: "#198754", 
+            }
+        }).showToast();
+    {% endif %}
+</script>
+
+</body>
+</html>

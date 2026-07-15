@@ -8,6 +8,7 @@ use App\Repository\CowRepository;
 use App\Repository\FarmRepository;
 use App\UseCase\Cow\CreateCowInput;
 use App\UseCase\Cow\CreateCowUseCase;
+use App\UseCase\Farm\CreateFarmInput;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\TestCase;
 use Exception;
@@ -38,6 +39,7 @@ class CreateCowUseCaseTest extends TestCase
     {
         // Arrange
         $input = new CreateCowInput("C001", 10.5, 5.0, 500.0, "2023-01-01", 1);
+
         
         $this->cowRepository->expects($this->once())
             ->method('findOneByCode')
@@ -45,7 +47,7 @@ class CreateCowUseCaseTest extends TestCase
 
         $this->farmRepository->expects($this->once())
             ->method('findOneById')
-            ->willReturn(new Farm()); // Simulamos que a fazenda existe
+            ->willReturn(1,"Farm-teste", 12.5,200,"teste"); // Simulamos que a fazenda existe
 
         // Act
         $result = $this->useCase->execute($input);

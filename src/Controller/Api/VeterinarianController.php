@@ -4,43 +4,56 @@ namespace App\Controller\Api;
 
 use App\UseCase\Veterinarian\CreateVeterinarianInput;
 use App\UseCase\Veterinarian\CreateVeterinarianUseCase;
+use App\UseCase\Veterinarian\ListVeterinariansUseCase;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Exception;
 
-#[Route('/api/veterinarians')]
+
 class VeterinarianController extends AbstractController
 {
-    #[Route('', name: 'api_veterinarian_create', methods: ['POST'])]
-    public function create(Request $request, CreateVeterinarianUseCase $useCase): JsonResponse
-    {
-        $data = json_decode($request->getContent(), true);
+  #[Route('/veterinarian/create', name: 'app_veterinarian_create', methods: ['GET', 'POST'])]
+    public function create(Request $request, CreateVeterinarianUseCase $useCase): Response
+   {
 
-        if (!isset($data['name']) || !isset($data['crmv'])) {
-            return $this->json(['error' => 'Dados incompletos'], 400);
+        $error = null;
+        $success = null;
+    // Realizando a verificação se o método for POST
+
+    if($request->isMethod('POST')) 
+        {
+            try{
+                //pegando os dados diretamente dos inputs do formulário
+                $name = $request->request->get('name');
+                $crmv = $request->request->get('crmv');
+                // Ultilizando o DTO para receber os valores declarados no formulário
+                $input = new CreateVeterinarianInput($name,$crmv);
+                $useCase->execute($input);
+
+
+                $success = 'Veterinário cadastrado com sucesso!';
+            }catch(Exception $e){
+                $error = $e->getMessage();
+            }
         }
 
+        return $this->render('veterinarian/create.html.twig',[
+            'error' => $error,
+            'success' => $success,
+        ]);
 
-        $input = new CreateVeterinarianInput(
-            $data['name'],
-            $data['crmv'],
-        );
+   }
 
 
-        try {
-      $veterinarian = $useCase->execute($input);
+   #[Route('/veterinarians', name: 'app_veterinarian_list')]
 
-        return $this->json([
-            'message' => 'Veterinário criado com sucesso!',
-            'id' => $veterinarian->getId(),
-            'name' => $veterinarian->getName(),
-            'crmv' => $veterinarian->getCrmv()
-        ], 201);
-        }catch (Exception $e){
-            return $this->json(['error' => $e->getMessage()],409);
-        }
-      
-    }
+
+   public function list(ListVeterinariansUseCase $useCase): Response{
+    $veterinarians = $useCase->execute();
+
+    return $this->render('veterinarian/index.html.twig',['veterinarians' => $veterinarians]);
+   }
 }

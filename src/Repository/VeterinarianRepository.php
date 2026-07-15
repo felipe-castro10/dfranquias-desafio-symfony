@@ -40,4 +40,15 @@ public function findByCrmv(string $crmv): ?Veterinarian
             ->getOneOrNullResult()
         ;
    }
+
+
+   public function ListVeterinariansOrderByName(): array{
+        return $this->createQueryBuilder('v')
+        ->orderBy('v.name', 'ASC')
+        ->getQuery()
+        ->getResult();
+    }
+
 }
+
+

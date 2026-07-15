@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Desafio Dfranquias</title>
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-primary mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="#">Desafio Dfranquias</a>
+    </div>
+</nav>
+
+<div class="container">
+    <h1 class="mb-4">Bem-vindo</h1>
+    <p>O que deseja gerenciar hoje?</p>
+
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="card p-3">
+                <h5>Veterinários</h5>
+                <p>Cadastre novos profissionais.</p>
+                <a href="{{ path('app_veterinarian_list') }}" class="btn btn-primary">Acessar</a>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card p-3">
+                <h5>Fazendas</h5>
+                <p>Gerencie suas propriedades.</p>
+                <a href="#" class="btn btn-primary">Acessar</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-3">
+                <h5>Vacas</h5>
+                <p>Controle de rebanho.</p>
+                <a href="#" class="btn btn-primary">Acessar</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
